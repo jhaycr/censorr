@@ -4,7 +4,7 @@ Ground truth for how outputs must be named/placed so Plex resolves them. Gathere
 
 ## Movies — editions
 
-- Format: `Movie Name (Year) {edition-EditionName}.ext`, e.g. `Blade Runner (1982) {edition-Director's Cut}.mkv`.
+- Format: `Movie Name (Year) {edition-EditionName}.ext`, e.g. `Some Film (1982) {edition-Director's Cut}.mkv`.
 - Requires the non-legacy **Plex Movie agent** (PMS ≥ 1.28.1); *displaying* the edition label requires **Plex Pass** on the server admin account. Without Plex Pass the file still plays but the edition chip may not render — the tag remains the correct convention regardless.
 - Plex recommends the edition tag in **both folder name and filename**. v1 only tags the filename — v2 should consider tagging the movie folder too when the movie lives in its own folder. Quality/version tokens can coexist: `Movie (1982).1080p.h264 {edition-Director's Cut}.mkv`.
 - Multiple files with the same title/year but different editions appear as separate selectable editions of one movie entry.
