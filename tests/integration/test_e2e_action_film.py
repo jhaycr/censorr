@@ -1,5 +1,5 @@
 """End-to-end acceptance test in the style of a real-world "clean a whole
-film" run (the Bullet Train manual retest), but fully hermetic: media is
+film" run (the action-film manual retest), but fully hermetic: media is
 lavfi-synthesized and the target is the non-profane stand-in word "banana",
 so no profanity ships in the test corpus.
 
@@ -22,7 +22,7 @@ from censorr.config.schema import ResolvedConfig
 from censorr.pipeline.context import PipelineContext
 from censorr.pipeline.job import Job
 from censorr.pipeline.runner import run_pipeline
-from tests.fixtures import BULLET_TRAIN_ENTRIES, build_movie_fixture
+from tests.fixtures import ACTION_FILM_ENTRIES, build_movie_fixture
 
 pytestmark = pytest.mark.ffmpeg
 
@@ -49,9 +49,9 @@ def _mean_volume_db(path: Path, start_s: float, duration_s: float) -> float:
     return float(match.group(1)) if match else -91.0
 
 
-def test_e2e_bullet_train_style_censors_every_form(tmp_path: Path) -> None:
+def test_e2e_action_film_style_censors_every_form(tmp_path: Path) -> None:
     source = build_movie_fixture(
-        tmp_path / "src", duration=280.0, entries=BULLET_TRAIN_ENTRIES
+        tmp_path / "src", duration=280.0, entries=ACTION_FILM_ENTRIES
     )
     wordlist_path = tmp_path / "banana.json"
     wordlist_path.write_text(json.dumps(BANANA_WORDLIST))

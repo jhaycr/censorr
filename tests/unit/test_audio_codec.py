@@ -6,7 +6,7 @@ from censorr.media.ffmpeg import resolve_audio_codec
 
 class TestSourceBitratePreserved:
     def test_reuses_source_codec_and_matches_source_bitrate(self) -> None:
-        # The Bullet Train case: eac3 5.1 @ 640k must not shrink to the 448k
+        # The action-film case: eac3 5.1 @ 640k must not shrink to the 448k
         # codec default.
         codec, bitrate = resolve_audio_codec("eac3", 6, AudioConfig(), source_bitrate=640000)
         assert codec == "eac3"
